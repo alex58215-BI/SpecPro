@@ -1,0 +1,18 @@
+{
+  "product_group": "altivar_process",
+  "format": "nbs",
+  "language": "es",
+  "metadata": {"version": "1.0.0", "last_updated": "2025-01-01T00:00:00Z"},
+  "sections": [
+    {"id": "admin", "title": "Administrativo", "content": "Resumen y alcance. {{insert_project_scope}}", "subsections": []},
+    {"id": "overview", "title": "Descripción General del Producto", "content": "Resumen de la familia Altivar Process. {{insert_family_overview}}", "subsections": []},
+    {"id": "performance_ratings", "title": "Rendimiento y Clasificaciones", "content": "Rangos de kW/HP y clases de voltaje. {{insert_performance_table}}", "subsections": []},
+    {"id": "functional_requirements", "title": "Requisitos Funcionales", "content": "Control, protección, seguridad. {{insert_functional_matrix}}", "subsections": []},
+    {"id": "communications_integration", "title": "Comunicaciones e Integración", "content": "Protocolos y topología. {{insert_comm_protocols_list}}", "subsections": []},
+    {"id": "environmental_standards", "title": "Ambiental y Normas", "content": "IEC/UL/CSA, temperatura. {{insert_standards_table}}", "subsections": []},
+    {"id": "accessories_options", "title": "Accesorios y Opciones", "content": "Lista de opciones. {{insert_accessories_list}}", "subsections": []},
+    {"id": "submittals_quality", "title": "Submittals y Aseguramiento de Calidad", "content": "QA y documentación. {{insert_submittals_requirements}}", "subsections": []},
+    {"id": "installation_commissioning", "title": "Instalación y Puesta en Marcha", "content": "Lista de verificación. {{insert_installation_checklist}}", "subsections": []},
+    {"id": "training_om_warranty", "title": "Capacitación, O&M, Garantía", "content": "Soporte y garantía. {{insert_warranty_terms}}", "subsections": []}
+  ]
+}

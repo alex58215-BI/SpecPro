@@ -1,5 +1,18 @@
 {
+  "product_group": "altivar_process",
+  "format": "masterspec",
+  "language": "en",
+  "metadata": {"version": "1.0.0", "last_updated": "2025-01-01T00:00:00Z"},
   "sections": [
-    {"id": "intro", "title": "MS Intro", "content": ""}
+    {"id": "admin", "title": "Administrative", "content": "Scope, summary, and references for specification. Applies to Altivar Process ATV6xx and ATV9xx drives. {{insert_project_scope}}", "subsections": []},
+    {"id": "overview", "title": "Product Overview", "content": "Family overview and typical applications for process industries. {{insert_family_overview}}", "subsections": []},
+    {"id": "performance_ratings", "title": "Performance & Ratings", "content": "Power and voltage classes; efficiency and derating notes. {{insert_performance_table}}", "subsections": []},
+    {"id": "functional_requirements", "title": "Functional Requirements", "content": "Protection, control modes, safety functions, I/O and feedback. {{insert_functional_matrix}}", "subsections": []},
+    {"id": "communications_integration", "title": "Communications & Integration", "content": "Supported protocols (Modbus TCP, EtherNet/IP, PROFINET, etc.), network topology, SCADA/EAE hooks. {{insert_comm_protocols_list}}", "subsections": []},
+    {"id": "environmental_standards", "title": "Environmental & Standards", "content": "IEC/UL/CSA compliance, temperature ranges, ingress ratings. {{insert_standards_table}}", "subsections": []},
+    {"id": "accessories_options", "title": "Accessories & Options", "content": "Filters, chokes, braking, enclosures, and other options. {{insert_accessories_list}}", "subsections": []},
+    {"id": "submittals_quality", "title": "Submittals & Quality Assurance", "content": "Submittals, quality, and documentation requirements. {{insert_submittals_requirements}}", "subsections": []},
+    {"id": "installation_commissioning", "title": "Installation & Commissioning", "content": "Installation, wiring, and commissioning steps. {{insert_installation_checklist}}", "subsections": []},
+    {"id": "training_om_warranty", "title": "Training, O&M, Warranty", "content": "Training, operations & maintenance, and warranty terms. {{insert_warranty_terms}}", "subsections": []}
   ]
 }

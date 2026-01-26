@@ -1,0 +1,18 @@
+{
+  "product_group": "altivar_process",
+  "format": "masterspec",
+  "language": "es",
+  "metadata": {"version": "1.0.0", "last_updated": "2025-01-01T00:00:00Z"},
+  "sections": [
+    {"id": "admin", "title": "Administrativo", "content": "Alcance, resumen y referencias. Aplica a Altivar Process ATV6xx y ATV9xx. {{insert_project_scope}}", "subsections": []},
+    {"id": "overview", "title": "Descripción General del Producto", "content": "Descripción de la familia y aplicaciones típicas. {{insert_family_overview}}", "subsections": []},
+    {"id": "performance_ratings", "title": "Rendimiento y Clasificaciones", "content": "Rangos de potencia y clases de voltaje; eficiencia. {{insert_performance_table}}", "subsections": []},
+    {"id": "functional_requirements", "title": "Requisitos Funcionales", "content": "Protecciones, modos de control, seguridad, E/S. {{insert_functional_matrix}}", "subsections": []},
+    {"id": "communications_integration", "title": "Comunicaciones e Integración", "content": "Protocolos soportados (Modbus TCP, EtherNet/IP, PROFINET, etc.), topología, enlaces SCADA/EAE. {{insert_comm_protocols_list}}", "subsections": []},
+    {"id": "environmental_standards", "title": "Ambiental y Normas", "content": "Cumplimiento IEC/UL/CSA, rangos de temperatura, IP. {{insert_standards_table}}", "subsections": []},
+    {"id": "accessories_options", "title": "Accesorios y Opciones", "content": "Filtros, reactancias, frenado, gabinetes y opciones. {{insert_accessories_list}}", "subsections": []},
+    {"id": "submittals_quality", "title": "Submittals y Aseguramiento de Calidad", "content": "Submittals, calidad y documentación. {{insert_submittals_requirements}}", "subsections": []},
+    {"id": "installation_commissioning", "title": "Instalación y Puesta en Marcha", "content": "Instalación, cableado y puesta en marcha. {{insert_installation_checklist}}", "subsections": []},
+    {"id": "training_om_warranty", "title": "Capacitación, O&M, Garantía", "content": "Capacitación, operación/mantenimiento y garantía. {{insert_warranty_terms}}", "subsections": []}
+  ]
+}

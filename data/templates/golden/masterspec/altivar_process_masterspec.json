@@ -1,0 +1,302 @@
+{
+  "product_group": "altivar_process",
+  "format": "masterspec",
+  "language": "en",
+  "metadata": {
+    "version": "1.1.0",
+    "last_updated": "2025-09-02T00:00:00Z",
+    "template_name": "LV_VFD_Altivar_Process_MasterSpec_Template",
+    "author": "GPT-5 Thinking",
+    "notes": "MasterSpec-aligned template for Schneider Electric Altivar Process ATV6xx/ATV9xx variable-frequency drives (VFD). Use placeholders {{...}} to inject project-specific content; retain bracketed options [ ... ] per MasterSpec editorial style."
+  },
+  "masterspec": {
+    "division": "26",
+    "section_number": "26 29 23",
+    "section_title": "Variable-Frequency Motor Controllers",
+    "part_structure": [
+      "PART 1 - GENERAL",
+      "PART 2 - PRODUCTS",
+      "PART 3 - EXECUTION"
+    ],
+    "related_sections": [
+      {
+        "number": "26 05 00",
+        "title": "Common Work Results for Electrical"
+      },
+      {
+        "number": "26 05 26",
+        "title": "Grounding and Bonding for Electrical"
+      },
+      {
+        "number": "26 05 33",
+        "title": "Raceways and Boxes for Electrical Systems"
+      },
+      {
+        "number": "26 09 23",
+        "title": "Lighting Control Devices [if applicable]"
+      },
+      {
+        "number": "26 28 16",
+        "title": "Enclosed Switches and Circuit Breakers"
+      },
+      {
+        "number": "26 24 19",
+        "title": "Motor-Control Centers [if MCC-mounted drives]"
+      },
+      {
+        "number": "26 27 26",
+        "title": "Wiring Devices [control stations]"
+      },
+      {
+        "number": "26 05 73",
+        "title": "Power System Studies [harmonics/short-circuit]"
+      }
+    ],
+    "references_hint": "Populate with applicable IEC/UL/CSA/NEMA/IEEE/EN standards and local codes for the project jurisdiction."
+  },
+  "parameters": {
+    "basis_of_design": "Schneider Electric Altivar Process {{drive_family}} (ATV6xx or ATV9xx)",
+    "drive_family": "{{ATV6xx_or_ATV9xx}}",
+    "motor_power_kw": "{{kW}}",
+    "motor_power_hp": "{{HP}}",
+    "rated_voltage": "{{208/230/380/400/460/480/575/690}} VAC",
+    "rated_current_a": "{{A}}",
+    "supply_frequency_hz": "[50][60]",
+    "enclosure_type": "[IP20][IP21][IP54][NEMA 1][NEMA 12][NEMA 3R][NEMA 4X (with appropriate options)]",
+    "installation_mode": "[Wall][Panel][MCC bucket][Floor-standing cabinet]",
+    "environment": "[Indoor][Outdoor][Marine][Hazardous (consult SE options)]",
+    "ambient_temp_operating_c": "{{-10 to +50}}",
+    "altitude_m": "{{<=1000}} (derate above)",
+    "short_circuit_rating_ka": "{{SCCR_kA}} at {{voltage}}",
+    "harmonic_mitigation": "[Line reactor][DC choke][Active front end][Passive filter][None]",
+    "emc_category": "[C1][C2][C3][C4] per EN 61800-3",
+    "safety_functions": "[STO SIL3][SLS][SS1][Others via safety module]",
+    "overload_class": "[ND 110%/60 s][HD 150%/60 s]"
+  },
+  "placeholders_catalog": [
+    "insert_project_scope",
+    "insert_family_overview",
+    "insert_performance_table",
+    "insert_functional_matrix",
+    "insert_comm_protocols_list",
+    "insert_standards_table",
+    "insert_accessories_list",
+    "insert_submittals_requirements",
+    "insert_installation_checklist",
+    "insert_warranty_terms"
+  ],
+  "sections": [
+    {
+      "id": "admin",
+      "title": "Administrative",
+      "part": "PART 1 - GENERAL",
+      "intent": "Scope, summary, and references for specification.",
+      "content": "SUMMARY: Provide variable-frequency motor controllers (VFDs) for three-phase induction [and synchronous] motors for process applications. Basis-of-Design: Schneider Electric Altivar Process ATV6xx/ATV9xx. Work includes drives, integral accessories, enclosures, controls, communications, testing, and commissioning. {{insert_project_scope}}\\nRELATED SECTIONS: See 'masterspec.related_sections'.\\nREFERENCES: Populate per project with applicable IEC/UL/CSA/EN/NEMA/IEEE standards.",
+      "subsections": [
+        {
+          "id": "definitions",
+          "title": "Definitions",
+          "content": "VFD/ASD: Adjustable Speed Drive. STO: Safe Torque Off. AFE: Active Front End. THDi: Total Harmonic Distortion (input current)."
+        },
+        {
+          "id": "coordination",
+          "title": "Coordination",
+          "content": "Coordinate drive ratings, overload classes, and short-circuit ratings with upstream protective devices and motor data. Coordinate network addresses and SCADA tags with {{controls_contractor}}."
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Product Overview",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "Family overview and typical applications for process industries.",
+      "content": "Provide process-optimized VFDs suitable for pumps, fans, compressors, and conveyors with embedded application macros, energy reporting, and condition monitoring. {{insert_family_overview}}",
+      "subsections": []
+    },
+    {
+      "id": "performance_ratings",
+      "title": "Performance & Ratings",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "Power and voltage classes; efficiency and derating notes.",
+      "content": "RATINGS: Voltage class: [200 V][400 V][480 V][600 V][690 V]. Power range: {{kW/HP_range}}. Overload class: [ND 110%/60 s][HD 150%/60 s]. Efficiency: \\u2265 {{efficiency_%}} per IEC 61800-9. SCCR: {{short_circuit_rating_ka}} at {{voltage}}. Derate above {{altitude_m}} m and above {{ambient_temp_operating_c}} \\u00b0C per manufacturer. {{insert_performance_table}}",
+      "subsections": [
+        {
+          "id": "harmonics_emc",
+          "title": "Harmonics & EMC",
+          "content": "Meet EN 61000-3-12/EN 61800-3 category [C2/C3/C4] as specified. Provide [line reactor][DC choke][active filter][AFE] to limit THDi to {{THDi_%}}% max at rated load where required by utility or study."
+        }
+      ]
+    },
+    {
+      "id": "functional_requirements",
+      "title": "Functional Requirements",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "Protection, control modes, safety functions, I/O and feedback.",
+      "content": "CONTROL: V/Hz, sensorless vector, [closed-loop flux/vector with encoder], PID process control, energy optimization. PROTECTION: Over/undervoltage, overcurrent, thermal, ground fault detection, motor overload IEC 60947-4-2/UL 508C classes. SAFETY: Provide STO [SIL3, PL e] as standard; provide optional SLS/SS1 via safety module as indicated. I/O: Min. {{di_count}} DI, {{do_count}} DO, {{ai_count}} AI, {{ao_count}} AO; [24 Vdc logic]. FEEDBACK: [Pulse encoder][Resolver][None] per schedule. {{insert_functional_matrix}}",
+      "subsections": [
+        {
+          "id": "hmi",
+          "title": "Local HMI",
+          "content": "Graphical keypad with text in {{language}}, copy/paste, trending, diagnostics, and NFC/BT service tool [if permitted]."
+        },
+        {
+          "id": "energy",
+          "title": "Energy & Diagnostics",
+          "content": "Real-time kW/kWh, energy dashboards, pump/fan application libraries, deragging/anti-jam, condition monitoring with alarm logs and timestamps."
+        }
+      ]
+    },
+    {
+      "id": "communications_integration",
+      "title": "Communications & Integration",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "Supported protocols (Modbus TCP, EtherNet/IP, PROFINET, etc.), network topology, SCADA/EAE hooks.",
+      "content": "Provide native Ethernet with embedded web server and at least one of: [Modbus TCP][EtherNet/IP][PROFINET][BACnet/IP]. Optional fieldbuses via module: [Profibus DP][DeviceNet][CANopen]. Time sync: [SNTP]. Cyber hardening per {{site_policy}}. Expose objects/tags for SCADA and EcoStruxure Automation Expert integration. {{insert_comm_protocols_list}}",
+      "subsections": [
+        {
+          "id": "network_topology",
+          "title": "Network Topology",
+          "content": "Topology: [Star][Daisy-chain (DLR)][Ring (MRP)]. Provide unique addressing scheme and label ports/cables per {{network_standard}}."
+        }
+      ]
+    },
+    {
+      "id": "environmental_standards",
+      "title": "Environmental & Standards",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "IEC/UL/CSA compliance, temperature ranges, ingress ratings.",
+      "content": "COMPLIANCE: IEC 61800 series, UL 61800-5-1/UL 508C, CSA C22.2, CE, RoHS. Ingress: [IP20][IP21][IP54][NEMA 1/12/3R/4X] as scheduled. Ambient: {{ambient_temp_operating_c}} \\u00b0C continuous; storage {{storage_temp_c}} \\u00b0C. Pollution degree: {{pollution_degree}}. Altitude: {{altitude_m}} m without derate. {{insert_standards_table}}",
+      "subsections": [
+        {
+          "id": "seismic",
+          "title": "Seismic/Marine [If Required]",
+          "content": "[IBC/OSHPD][DNV/ABS] compliance where indicated."
+        }
+      ]
+    },
+    {
+      "id": "accessories_options",
+      "title": "Accessories & Options",
+      "part": "PART 2 - PRODUCTS",
+      "intent": "Filters, chokes, braking, enclosures, and other options.",
+      "content": "Provide accessories as indicated: [EMC filters][Line/Load reactors][DC chokes][Braking chopper/resistor][Input disconnect/bypass][Output dV/dt filters][Sinus filters][Enclosure heaters][Space-saver kits][Conformal coating 3C3]. {{insert_accessories_list}}",
+      "subsections": [
+        {
+          "id": "enclosures_panels",
+          "title": "Enclosures & Panels",
+          "content": "Factory-assembled or field-installed enclosures with gland plates, service clearances, ventilation, and arc-flash labels per {{arc_flash_standard}}."
+        }
+      ]
+    },
+    {
+      "id": "submittals_quality",
+      "title": "Submittals & Quality Assurance",
+      "part": "PART 1 - GENERAL",
+      "intent": "Submittals, quality, and documentation requirements.",
+      "content": "SUBMITTALS: Product data; certified drawings; heat dissipation and ventilation requirements; wiring diagrams; network configuration; harmonic calculations [if required]; short-circuit/SCCR documentation; O&M manuals; spare parts list; test reports. QUALITY ASSURANCE: Manufacturer ISO 9001; drives UL Listed and CE marked; factory functional tests. {{insert_submittals_requirements}}",
+      "subsections": [
+        {
+          "id": "closeout",
+          "title": "Closeout Submittals",
+          "content": "As-built drawings, parameter backups, commissioning reports, training records."
+        }
+      ]
+    },
+    {
+      "id": "installation_commissioning",
+      "title": "Installation & Commissioning",
+      "part": "PART 3 - EXECUTION",
+      "intent": "Installation, wiring, and commissioning steps.",
+      "content": "INSTALLATION: Install per manufacturer and NEC/IEC. Maintain clearances; provide proper grounding and shield terminations; separate power/control per {{cable_separation_rule}}. Start-up by authorized technician. COMMISSIONING: Verify rotation, I/O, setpoints, protections, safety functions (STO), and network integration; record parameters and trends. {{insert_installation_checklist}}",
+      "subsections": [
+        {
+          "id": "field_quality_control",
+          "title": "Field Quality Control",
+          "content": "Perform insulation resistance, power-up checks, functional tests, harmonic verification [if required], and demonstrate alarms/fault handling."
+        }
+      ]
+    },
+    {
+      "id": "training_om_warranty",
+      "title": "Training, O&M, Warranty",
+      "part": "PART 1 - GENERAL",
+      "intent": "Training, operations & maintenance, and warranty terms.",
+      "content": "TRAINING: Provide {{hours}} hours onsite/remote training covering operation, maintenance, diagnostics, and safety. O&M: Submit recommended spares and preventive maintenance schedule. WARRANTY: Minimum {{months}} months from startup or {{months_alt}} months from shipment, whichever occurs first; include coverage for firmware updates per policy. {{insert_warranty_terms}}",
+      "subsections": []
+    }
+  ],
+  "schedules": {
+    "drive_schedule_fields": [
+      "Tag",
+      "Service",
+      "Motor kW/HP",
+      "Voltage",
+      "Enclosure/NEMA",
+      "Overload Class (ND/HD)",
+      "EMC Category",
+      "Harmonic Mitigation",
+      "I/O Expansion",
+      "Feedback (Encoder/None)",
+      "Fieldbus/Protocol",
+      "Options (Bypass/Disconnect/Brake)",
+      "Location"
+    ],
+    "example_row": {
+      "Tag": "VFD-P-201",
+      "Service": "Process Water Pump P-201",
+      "Motor kW/HP": "30 kW (40 HP)",
+      "Voltage": "400 V, 3-ph, 50 Hz",
+      "Enclosure/NEMA": "IP54",
+      "Overload Class (ND/HD)": "HD 150%/60 s",
+      "EMC Category": "C2",
+      "Harmonic Mitigation": "DC choke",
+      "I/O Expansion": "2xDI, 1xAI",
+      "Feedback (Encoder/None)": "None (sensorless vector)",
+      "Fieldbus/Protocol": "Modbus TCP",
+      "Options (Bypass/Disconnect/Brake)": "Input disconnect with door interlock",
+      "Location": "MCC-1, Bucket A3"
+    }
+  },
+  "validation": {
+    "required_sections": [
+      "admin",
+      "performance_ratings",
+      "functional_requirements",
+      "communications_integration",
+      "environmental_standards",
+      "submittals_quality",
+      "installation_commissioning",
+      "training_om_warranty"
+    ],
+    "field_rules": [
+      {
+        "key": "rated_voltage",
+        "pattern": "^(208|230|380|400|460|480|575|690) ?VAC$"
+      },
+      {
+        "key": "supply_frequency_hz",
+        "allowed": [
+          "50",
+          "60",
+          "50/60"
+        ]
+      },
+      {
+        "key": "emc_category",
+        "allowed": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ]
+      },
+      {
+        "key": "overload_class",
+        "allowed": [
+          "ND 110%/60 s",
+          "HD 150%/60 s"
+        ]
+      }
+    ]
+  }
+}

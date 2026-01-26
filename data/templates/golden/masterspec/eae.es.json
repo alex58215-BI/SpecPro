@@ -1,0 +1,18 @@
+{
+  "product_group": "eae",
+  "format": "masterspec",
+  "language": "es",
+  "metadata": {"version": "1.0.0", "last_updated": "2025-01-01T00:00:00Z"},
+  "sections": [
+    {"id": "admin", "title": "Administrativo", "content": "Alcance, resumen y referencias. Aplica a EcoStruxure Automation Expert (IEC 61499). {{insert_project_scope}}", "subsections": []},
+    {"id": "overview", "title": "Descripción General del Producto", "content": "Plataforma de control centrada en software: componentes y aplicaciones. {{insert_family_overview}}", "subsections": []},
+    {"id": "performance_ratings", "title": "Rendimiento y Clasificaciones", "content": "Capacidad de ingeniería, rendimiento en tiempo de ejecución y controladores soportados. {{insert_performance_table}}", "subsections": []},
+    {"id": "functional_requirements", "title": "Requisitos Funcionales", "content": "Bloques de función IEC 61499, seguridad, redundancia, ciclo de vida y despliegue. {{insert_functional_matrix}}", "subsections": []},
+    {"id": "communications_integration", "title": "Comunicaciones e Integración", "content": "OPC UA, MQTT, Modbus e integración empresarial. {{insert_comm_protocols_list}}", "subsections": []},
+    {"id": "environmental_standards", "title": "Ambiental y Normas", "content": "Ciberseguridad (IEC 62443), sistemas operativos soportados, licenciamiento. {{insert_standards_table}}", "subsections": []},
+    {"id": "accessories_options", "title": "Accesorios y Opciones", "content": "Extensiones, conectores y complementos de ingeniería. {{insert_accessories_list}}", "subsections": []},
+    {"id": "submittals_quality", "title": "Submittals y Aseguramiento de Calidad", "content": "Submittals, QA y documentación para entrega de software. {{insert_submittals_requirements}}", "subsections": []},
+    {"id": "installation_commissioning", "title": "Instalación y Puesta en Marcha", "content": "Instalación, configuración y puesta en marcha. {{insert_installation_checklist}}", "subsections": []},
+    {"id": "training_om_warranty", "title": "Capacitación, O&M, Garantía", "content": "Capacitación, soporte y términos de garantía. {{insert_warranty_terms}}", "subsections": []}
+  ]
+}

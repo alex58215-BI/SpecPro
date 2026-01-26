@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from core.models import GenerationResult
+from core.models import GenerationResult, SpecDocument
 
 from .base import BaseRenderer
 
 
 class FreeFormatRenderer(BaseRenderer):
-    def render(self, result: GenerationResult) -> str:
+    def to_markdown(self, spec: SpecDocument) -> str:
         lines = []
-        for sec in result.document.sections:
-            lines.append(f"# {sec.title}\n\n{sec.content}")
-        return "\n\n".join(lines)
+        for sec in spec.sections:
+            content = sec.content.strip()
+            lines.append(f"# {sec.title}\n\n{content}")
+        return "\n\n".join(lines).strip() + "\n"

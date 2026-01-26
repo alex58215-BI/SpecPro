@@ -1,5 +1,18 @@
 {
+  "product_group": "altivar_process",
+  "format": "nbs",
+  "language": "en",
+  "metadata": {"version": "1.0.0", "last_updated": "2025-01-01T00:00:00Z"},
   "sections": [
-    {"id": "intro", "title": "NBS Intro", "content": ""}
+    {"id": "admin", "title": "Administrative", "content": "Summary and scope. {{insert_project_scope}}", "subsections": []},
+    {"id": "overview", "title": "Product Overview", "content": "Altivar Process family overview. {{insert_family_overview}}", "subsections": []},
+    {"id": "performance_ratings", "title": "Performance & Ratings", "content": "kW/HP ranges and voltage classes. {{insert_performance_table}}", "subsections": []},
+    {"id": "functional_requirements", "title": "Functional Requirements", "content": "Control, protection, safety. {{insert_functional_matrix}}", "subsections": []},
+    {"id": "communications_integration", "title": "Communications & Integration", "content": "Protocols and topology. {{insert_comm_protocols_list}}", "subsections": []},
+    {"id": "environmental_standards", "title": "Environmental & Standards", "content": "IEC/UL/CSA, temperature. {{insert_standards_table}}", "subsections": []},
+    {"id": "accessories_options", "title": "Accessories & Options", "content": "Options list. {{insert_accessories_list}}", "subsections": []},
+    {"id": "submittals_quality", "title": "Submittals & Quality Assurance", "content": "QA and documentation. {{insert_submittals_requirements}}", "subsections": []},
+    {"id": "installation_commissioning", "title": "Installation & Commissioning", "content": "Checklist. {{insert_installation_checklist}}", "subsections": []},
+    {"id": "training_om_warranty", "title": "Training, O&M, Warranty", "content": "Support and warranty. {{insert_warranty_terms}}", "subsections": []}
   ]
 }

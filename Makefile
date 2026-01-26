@@ -1,7 +1,7 @@
 .PHONY: setup format lint test run
 
 setup:
-	pip install -e .
+	pip install -e .[dev]
 
 format:
 	ruff check --fix .

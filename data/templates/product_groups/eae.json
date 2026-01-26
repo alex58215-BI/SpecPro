@@ -1,6 +1,36 @@
 {
-  "product_group": "eae",
-  "sections": [
-    {"id": "overview", "title": "Overview", "content": ""}
-  ]
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EcoStruxure Automation Expert Spec Template",
+  "type": "object",
+  "required": ["product_group", "format", "language", "sections", "metadata"],
+  "properties": {
+    "product_group": {"const": "eae"},
+    "format": {"enum": ["masterspec","nbs","freeformat"]},
+    "language": {"enum": ["en","es"]},
+    "metadata": {
+      "type": "object",
+      "required": ["version","last_updated"],
+      "properties": {
+        "version": {"type": "string"},
+        "last_updated": {"type": "string", "format": "date-time"}
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 8,
+      "items": {"$ref": "#/$defs/section"}
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["id","title","content","subsections"],
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "content": {"type": "string"},
+        "subsections": {"type": "array", "items": {"$ref": "#/$defs/section"}}
+      }
+    }
+  }
 }

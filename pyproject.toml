@@ -13,6 +13,13 @@ dependencies = [
   "nltk",
 ]
 
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "black",
+  "ruff",
+]
+
 [tool.black]
 line-length = 88
 
